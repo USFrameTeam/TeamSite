@@ -2,6 +2,23 @@
 
 const files = [
     {
+        name: "USF0.8.2F",
+        description: "由于下载站问题临时启用官网下载站",
+        changelog:
+       [
+                "修复商店系统结构删除后无法录入物品的问题",
+        ],
+        contributors: [
+            "USF开发团队"
+        ],
+        supportVersions: ["1.21.120"],
+        releaseDate: "2026-10-25",
+        tags: ["测试版", "1.21", "26.1"],
+        downloadLink: "/download/files/main/USF0.8.2F.zip",
+        feedbackLink: "https://github.com/YYTZ666/usfdown/issues/new/choose",
+        urgentUpdate: true // 标记为紧急更新
+    },
+    {
         name: "USF0.7.17B",
         description: "适配1.21.120",
         changelog:
