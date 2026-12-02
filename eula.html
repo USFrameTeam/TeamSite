@@ -176,15 +176,193 @@
     </main>
 
 <script>
-(function() {
+(function () {
     var from = new URLSearchParams(window.location.search).get('from');
-    if (from === 'usfdown') {
-        document.documentElement.classList.add('iframe-mode');
-        var style = document.createElement('style');
-        style.textContent = '.iframe-mode .header,.iframe-mode .top-nav,.iframe-mode .mobile-menu,.iframe-mode .footer,.iframe-mode .eula-main-title{display:none!important}.iframe-mode .eula-content{padding:0;margin:0}.iframe-mode body{margin:0;padding:10px 12px;background:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#1a1a1a;line-height:1.6;font-size:14px}.iframe-mode .eula-section{margin:0;padding:10px 0;border-bottom:1px solid #e0e0e0;background:none;border-radius:0;border-left:none;border-right:none;border-top:none;box-shadow:none}.iframe-mode .eula-section:last-child{border-bottom:none}.iframe-mode .eula-section-title{font-size:1.15em;margin:0 0 6px;color:#1a1a1a;font-weight:600}.iframe-mode .eula-subsection-title{font-size:1.05em;margin:6px 0 4px;color:#333;font-weight:600}.iframe-mode .eula-paragraph,.iframe-mode .eula-note{margin:3px 0;font-size:14px;color:#333}.iframe-mode .eula-note{background:none;border-left:3px solid #0969da;padding:2px 8px;border-radius:0;font-style:italic;color:#555}.iframe-mode .eula-list{margin:3px 0;padding-left:20px;font-size:14px}.iframe-mode .eula-list li{margin:2px 0;color:#333}.iframe-mode .eula-link{color:#0969da}';
-        document.head.appendChild(style);
-        document.title = '用户协议 - USFrameTeam';
+    if (from !== 'usfdown') {
+        return;
     }
+
+    var MARK = '保留所有权利';
+    var ADD = '及ZUY Studio ';
+
+    document.documentElement.classList.add('iframe-mode');
+    var style = document.createElement('style');
+    style.textContent = [
+        'html.iframe-mode{color-scheme:dark;background:#0a1017}',
+        '.iframe-mode body{margin:0;padding:14px 16px 18px;background-color:#0a1017;background-image:radial-gradient(900px 520px at 12% -8%,rgba(56,189,248,0.10),transparent 62%),radial-gradient(760px 460px at 92% 4%,rgba(99,102,241,0.08),transparent 60%),radial-gradient(680px 420px at 58% 108%,rgba(45,212,191,0.06),transparent 62%);background-attachment:fixed;color:#e6edf5;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.65;font-size:14px;-webkit-font-smoothing:antialiased}',
+        '.iframe-mode .header,.iframe-mode .top-nav,.iframe-mode .mobile-menu,.iframe-mode .footer,.iframe-mode .eula-main-title,.iframe-mode .theme-toggle,.iframe-mode .mobile-theme-toggle{display:none!important}',
+        '.iframe-mode .eula-content{max-width:none;padding:0;margin:0}',
+        '.iframe-mode .eula-section{margin:0;padding:12px 0;background:none;border:none;border-bottom:1px solid rgba(148,178,214,0.14);border-radius:0;box-shadow:none}',
+        '.iframe-mode .eula-section:hover{box-shadow:none}',
+        '.iframe-mode .eula-section:last-child{border-bottom:none}',
+        '.iframe-mode .eula-section-title{font-size:1.15em;margin:0 0 8px;padding-bottom:6px;color:#e6edf5;font-weight:600;border-bottom:1px solid rgba(148,178,214,0.14)}',
+        '.iframe-mode .eula-section-title::after{width:42px;height:2px;bottom:-1px;background-color:#38bdf8}',
+        '.iframe-mode .eula-subsection-title{font-size:1.02em;margin:10px 0 4px;color:#bfd0e2;font-weight:600}',
+        '.iframe-mode .eula-paragraph,.iframe-mode .eula-note{margin:4px 0;font-size:14px;color:#c2d0df}',
+        '.iframe-mode .eula-note{background:rgba(56,189,248,0.08);border-left:3px solid #38bdf8;padding:4px 10px;border-radius:0;font-style:italic;color:#9fb3c8}',
+        '.iframe-mode .eula-list{margin:4px 0;padding-left:20px;font-size:14px}',
+        '.iframe-mode .eula-list li{margin:3px 0;color:#c2d0df}',
+        '.iframe-mode .eula-list li::marker{color:#38bdf8}',
+        '.iframe-mode .eula-link{color:#38bdf8}',
+        '.iframe-mode ::selection{background:rgba(56,189,248,0.28);color:#e6edf5}',
+        '.iframe-mode ::-webkit-scrollbar{width:9px;height:9px}',
+        '.iframe-mode ::-webkit-scrollbar-thumb{background:rgba(148,178,214,0.26);border-radius:999px}',
+        '.iframe-mode ::-webkit-scrollbar-track{background:transparent}'
+    ].join('\n');
+    document.head.appendChild(style);
+    document.title = '用户协议 - USFrameTeam';
+
+    function fixValue(text) {
+        return text.split(MARK).join(ADD + MARK);
+    }
+
+    function walkElement(el) {
+        var tag = el.tagName;
+        if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'TEXTAREA' || tag === 'TITLE') {
+            return;
+        }
+        if (el.shadowRoot) {
+            fixRoot(el.shadowRoot);
+        }
+        var kids = el.childNodes;
+        for (var i = 0; i < kids.length; i++) {
+            var kid = kids[i];
+            if (kid.nodeType === 3) {
+                if (kid.nodeValue.indexOf(MARK) !== -1 && kid.nodeValue.indexOf('ZUY') === -1) {
+                    kid.nodeValue = fixValue(kid.nodeValue);
+                }
+            } else if (kid.nodeType === 1) {
+                walkElement(kid);
+            }
+        }
+    }
+
+    function fixRoot(root) {
+        if (!root) {
+            return;
+        }
+        var start = root.nodeType === 9 ? root.documentElement : root;
+        if (!start) {
+            return;
+        }
+        try {
+            walkElement(start);
+        } catch (e) {}
+        var all;
+        try {
+            all = root.querySelectorAll('*');
+        } catch (e) {
+            return;
+        }
+        for (var i = all.length - 1; i >= 0; i--) {
+            var el = all[i];
+            var tag = el.tagName;
+            if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'TEXTAREA' || tag === 'TITLE') {
+                continue;
+            }
+            if (el.children.length) {
+                continue;
+            }
+            var txt = el.textContent || '';
+            if (txt.indexOf(MARK) === -1 || txt.indexOf('ZUY') !== -1) {
+                continue;
+            }
+            el.textContent = fixValue(txt);
+        }
+    }
+
+    function patchWindow(win, seen) {
+        if (!win || seen.indexOf(win) !== -1) {
+            return;
+        }
+        seen.push(win);
+        var doc;
+        try {
+            doc = win.document;
+        } catch (e) {
+            return;
+        }
+        if (!doc) {
+            return;
+        }
+        try {
+            fixRoot(doc);
+        } catch (e) {}
+        var frames;
+        try {
+            frames = doc.querySelectorAll('iframe,frame');
+        } catch (e) {
+            frames = [];
+        }
+        for (var i = 0; i < frames.length; i++) {
+            var child = null;
+            try {
+                child = frames[i].contentWindow;
+            } catch (e) {}
+            patchWindow(child, seen);
+        }
+    }
+
+    function patchAll() {
+        try {
+            patchWindow(window, []);
+        } catch (e) {}
+        var win = window;
+        try {
+            while (win && win !== win.parent) {
+                win = win.parent;
+                patchWindow(win, []);
+            }
+        } catch (e) {}
+        try {
+            if (window.parent && window.parent !== window) {
+                window.parent.postMessage({ type: 'usf-copyright' }, '*');
+            }
+        } catch (e) {}
+        try {
+            if (window.top && window.top !== window) {
+                window.top.postMessage({ type: 'usf-copyright' }, '*');
+            }
+        } catch (e) {}
+    }
+
+    var timer = null;
+
+    function schedule() {
+        if (timer) {
+            return;
+        }
+        timer = setTimeout(function () {
+            timer = null;
+            patchAll();
+        }, 80);
+    }
+
+    function boot() {
+        patchAll();
+        try {
+            new MutationObserver(schedule).observe(document.documentElement, {
+                childList: true,
+                subtree: true,
+                characterData: true
+            });
+        } catch (e) {}
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+    } else {
+        boot();
+    }
+    window.addEventListener('load', schedule);
+    [0, 300, 1200, 3000].forEach(function (delay) {
+        setTimeout(schedule, delay);
+    });
+    window.addEventListener('message', function (event) {
+        if (event && event.data && event.data.type === 'usf-copyright') {
+            schedule();
+        }
+    });
 })();
 </script>
 <script src="static/modern_main.js"></script>
