@@ -210,15 +210,82 @@
         '.iframe-mode ::-webkit-scrollbar-thumb{background:rgba(148,178,214,0.26);border-radius:999px}',
         '.iframe-mode ::-webkit-scrollbar-track{background:transparent}'
     ].join('\n');
+    var TRUST_TOKEN = 'USF_TRUSTED_SITE';
+    var TRUSTED_TEXT = 'ZUYStudio_Stuwin_XZTS';
+    var UNTRUSTED_TEXT = '请注意，引用此协议的站点没有任何可信标识，请您谨慎识别其内容的可靠性！';
+    var trusted = false;
+    var barDecided = false;
+
     document.head.appendChild(style);
 
     var bar = document.createElement('div');
     bar.className = 'ZUYStudio_Stuwin_BQSM';
-    bar.textContent = 'ZUYStudio_Stuwin_XZTS';
+    bar.style.display = 'none';
     if (document.body) {
         document.body.insertBefore(bar, document.body.firstChild);
     }
     document.title = '用户协议 - USFrameTeam';
+
+    function layoutBar() {
+        if (!document.body) {
+            return;
+        }
+        document.body.style.paddingTop = (bar.offsetHeight + 10) + 'px';
+    }
+
+    function renderBar() {
+        bar.textContent = trusted ? TRUSTED_TEXT : UNTRUSTED_TEXT;
+        bar.style.backgroundColor = trusted ? '#2563eb' : '#dc2626';
+        bar.style.color = '#ffffff';
+        bar.style.display = 'block';
+        layoutBar();
+    }
+
+    function parentDeclaresTrust() {
+        var win = window;
+        var guard = 0;
+        while (win && win !== win.parent && guard++ < 16) {
+            win = win.parent;
+            var doc;
+            try {
+                doc = win.document;
+            } catch (e) {
+                continue;
+            }
+            if (!doc) {
+                continue;
+            }
+            try {
+                if (doc.documentElement.getAttribute('data-usf-trust') === TRUST_TOKEN) {
+                    return true;
+                }
+                if (doc.body && doc.body.getAttribute('data-usf-trust') === TRUST_TOKEN) {
+                    return true;
+                }
+                var meta = doc.querySelector('meta[name="usf-trust"]');
+                if (meta && meta.getAttribute('content') === TRUST_TOKEN) {
+                    return true;
+                }
+            } catch (e) {}
+        }
+        var ref = '';
+        try {
+            ref = String(document.referrer || '');
+        } catch (e) {}
+        if (ref.indexOf(TRUST_TOKEN) !== -1) {
+            return true;
+        }
+        return false;
+    }
+
+    function decideTrust() {
+        if (barDecided) {
+            return;
+        }
+        barDecided = true;
+        trusted = parentDeclaresTrust();
+        renderBar();
+    }
 
     function fixValue(text) {
         return text.split(MARK).join(ADD + MARK);
@@ -347,6 +414,7 @@
     }
 
     function boot() {
+        decideTrust();
         patchAll();
         try {
             new MutationObserver(schedule).observe(document.documentElement, {
@@ -363,11 +431,20 @@
         boot();
     }
     window.addEventListener('load', schedule);
+    window.addEventListener('resize', layoutBar);
     [0, 300, 1200, 3000].forEach(function (delay) {
         setTimeout(schedule, delay);
     });
     window.addEventListener('message', function (event) {
-        if (event && event.data && event.data.type === 'usf-copyright') {
+        if (!event || !event.data) {
+            return;
+        }
+        if (event.data.type === 'usf-trust' && event.data.token === TRUST_TOKEN) {
+            trusted = true;
+            barDecided = true;
+            renderBar();
+        }
+        if (event.data.type === 'usf-copyright') {
             schedule();
         }
     });
