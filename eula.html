@@ -2,84 +2,98 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <!-- 确认视口标签正确设置 -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="color-scheme" content="light dark">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>用户协议 - USFrameTeam 官方网站</title>
-    <link rel="stylesheet" href="static/modern_github_style.css">
+    <link rel="stylesheet" href="static/chrome.css">
+    <link rel="stylesheet" href="static/site.css">
     <link rel="stylesheet" href="static/eula.css">
+    <script>
+        // 在首屏渲染前确定主题，避免深色模式用户看到白屏闪烁
+        (function () {
+            var theme;
+            try {
+                theme = localStorage.getItem('theme');
+            } catch (e) {}
+            if (theme !== 'dark' && theme !== 'light') {
+                theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            document.documentElement.setAttribute('data-theme', theme);
+            document.documentElement.classList.add('js');
+        })();
+    </script>
 </head>
 <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
     <header class="header">
-        <div class="team-info">
-            <!-- 添加汉堡菜单按钮 -->
-            <button class="mobile-menu-toggle" aria-label="打开菜单">☰</button>
-            
-            <div class="logo-and-name">
-                <img src="static/pictures/USFLogo.png" alt="USF Logo" class="team-logo">
-                <h1 class="team-name">USFrameTeam</h1>
-            </div>
-            
-            <!-- 原有操作区转为桌面版专用 -->
-            <div class="header-actions desktop-only">
-                <a href="https://github.com/USFrameTeam" class="github-link" target="_blank" aria-label="访问USFrameTeam的GitHub仓库">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-                    </svg>
+        <div class="header-bar">
+            <a href="index.html" class="brand" aria-label="USFrameTeam 首页">
+                <img src="static/pictures/USFLogo.png" alt="" class="brand-logo">
+                <span class="brand-name">USFrameTeam</span>
+            </a>
+
+            <nav class="top-nav" aria-label="主导航">
+                <a href="index.html" class="nav-link">首页</a>
+                <div class="nav-dropdown">
+                    <button type="button" class="nav-link nav-dropdown-toggle" aria-expanded="false" aria-controls="nav-products">
+                        产品
+                        <svg class="nav-dropdown-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="nav-dropdown-menu" id="nav-products">
+                        <a href="usfv1.html" class="nav-dropdown-item">USFv1</a>
+                        <a href="usfv2.html" class="nav-dropdown-item">USFv2</a>
+                    </div>
+                </div>
+                <a href="https://usfdoc.pages.dev/" class="nav-link">文档</a>
+                <a href="https://d.usframeteam.top/" class="nav-link">下载</a>
+                <a href="news/index.html" class="nav-link">新闻</a>
+                <a href="about.html" class="nav-link">关于我们</a>
+                <a href="eula.html" class="nav-link" aria-current="page">用户协议</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="https://github.com/USFrameTeam" class="icon-btn github-link" target="_blank" rel="noopener" aria-label="访问 USFrameTeam 的 GitHub">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
                 </a>
-                <button class="theme-toggle" aria-label="切换深色模式">🌓</button>
+                <button type="button" class="icon-btn theme-toggle" aria-label="切换深色模式">
+                    <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                    <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </button>
             </div>
+
+            <button type="button" class="icon-btn mobile-menu-toggle" aria-label="打开菜单" aria-expanded="false" aria-controls="mobile-menu">
+                <svg class="icon-menu" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                <svg class="icon-close" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
         </div>
     </header>
 
-    <!-- 添加顶部链接栏 -->
-    <nav class="top-nav">
-        <div class="nav-links">
-            <a href="index.html" class="nav-link">首页</a>
-            <div class="products-dropdown">
-                <a class="products-link">产品</a>
-                <div class="dropdown-content">
-                    <a href="usfv1.html" class="dropdown-item">USFv1</a>
-                    <a href="usfv2.html" class="dropdown-item">USFv2</a>
-                </div>
-            </div>
-            <a href="https://usfdoc.pages.dev/" class="nav-link">文档</a>
-            <a href="https://d.usframeteam.top/" class="nav-link">下载</a>
-            <a href="about.html" class="nav-link">关于我们</a>
-            <a href="eula.html" class="nav-link active">用户协议</a>
-        </div>
-    </nav>
-    
-    <!-- 移动版折叠菜单 -->
-    <div class="mobile-menu">
-        <button class="mobile-menu-close" aria-label="关闭菜单">&times;</button>
-        <nav class="mobile-top-nav">
-            <div class="mobile-nav-links">
-                <a href="index.html" class="mobile-nav-link">首页</a>
-                <a href="usfv1.html" class="mobile-nav-link">USFv1</a>
-                <a href="usfv2.html" class="mobile-nav-link">USFv2</a>
-                <a href="https://usfdoc.pages.dev/" class="mobile-nav-link">文档</a>
-                <a href="https://d.usframeteam.top/" class="mobile-nav-link">下载</a>
-                <a href="about.html" class="mobile-nav-link">关于我们</a>
-                <a href="eula.html" class="mobile-nav-link active">用户协议</a>
-            </div>
+    <!-- 移动端全屏菜单 -->
+    <div class="mobile-menu" id="mobile-menu">
+        <nav class="mobile-nav" aria-label="移动端导航">
+            <a href="index.html" class="mobile-nav-link">首页</a>
+            <a href="usfv1.html" class="mobile-nav-link">USFv1</a>
+            <a href="usfv2.html" class="mobile-nav-link">USFv2</a>
+            <a href="https://usfdoc.pages.dev/" class="mobile-nav-link">文档</a>
+            <a href="https://d.usframeteam.top/" class="mobile-nav-link">下载</a>
+            <a href="news/index.html" class="mobile-nav-link">新闻</a>
+            <a href="about.html" class="mobile-nav-link">关于我们</a>
+            <a href="eula.html" class="mobile-nav-link" aria-current="page">用户协议</a>
         </nav>
-        <div class="mobile-actions">
-            <a href="https://github.com/USFrameTeam" class="mobile-action-link" target="_blank">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-                </svg>
+        <div class="mobile-menu-footer">
+            <a href="https://github.com/USFrameTeam" class="mobile-menu-action" target="_blank" rel="noopener">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
                 GitHub
             </a>
-            <button class="mobile-theme-toggle" aria-label="切换深色模式">
-                🌓 切换主题
+            <button type="button" class="mobile-menu-action theme-toggle mobile-theme-toggle" aria-label="切换深色模式">
+                <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <span data-theme-label>切换到深色模式</span>
             </button>
         </div>
     </div>
 
-</header>
-
-    <main class="eula-content">
+    <main id="main" tabindex="-1" class="eula-content">
         <h1 class="eula-main-title">USFrameTeam软件声明&最终用户许可协议(USFrameTeam EULA)</h1>
         
         <div class="eula-section">
@@ -174,6 +188,58 @@
             <p class="eula-paragraph">版本：v1.0.1</p>
         </div>
     </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <a href="index.html" class="brand" aria-label="USFrameTeam 首页">
+                    <img src="static/pictures/USFLogo.png" alt="" class="brand-logo">
+                    <span class="brand-name">USFrameTeam</span>
+                </a>
+                <p class="footer-contact">USF社区交流QQ群: 107403959</p>
+                <a href="https://github.com/USFrameTeam" class="icon-btn" target="_blank" rel="noopener" aria-label="访问 USFrameTeam 的 GitHub">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                </a>
+            </div>
+
+            <nav class="footer-cols" aria-label="页脚导航">
+                <div class="footer-col">
+                    <h4>产品</h4>
+                    <a href="usfv1.html">USFv1</a>
+                    <a href="usfv2.html">USFv2</a>
+                    <a href="https://github.com/USFrameTeam/Unknown-Server-Framework-V3-build">NeoUSF (USFV3)</a>
+                    <a href="https://github.com/USFrameTeam/USF-Manager">USFM</a>
+                </div>
+                <div class="footer-col">
+                    <h4>资源</h4>
+                    <a href="https://usfdoc.pages.dev/">文档</a>
+                    <a href="https://d.usframeteam.top/">下载站</a>
+                    <a href="https://usftest.usframeteam.top/">测试版本下载站</a>
+                    <a href="https://usfdoc.pages.dev/change-log.html">更新日志</a>
+                </div>
+                <div class="footer-col">
+                    <h4>社区</h4>
+                    <a href="news/index.html">新闻动态</a>
+                    <a href="https://github.com/USFrameTeam">GitHub</a>
+                    <a href="https://www.minebbs.com/resources/usf-v.5475/">MineBBS</a>
+                    <a href="https://klpbbs.com/thread-131213-1-1.html">苦力怕论坛</a>
+                </div>
+                <div class="footer-col">
+                    <h4>关于</h4>
+                    <a href="about.html">关于我们</a>
+                    <a href="eula.html">用户协议</a>
+                </div>
+                <div class="footer-col">
+                    <h4>友情链接</h4>
+                    <a href="https://www.zuyst.top/" target="_blank" rel="noopener">ZUY Studio</a>
+                </div>
+            </nav>
+        </div>
+
+        <div class="container footer-bottom">
+            <p>2023-2026 © USFrameTeam. 保留所有权利。</p>
+        </div>
+    </footer>
 
 <script>
 (function () {
@@ -463,23 +529,6 @@
     });
 })();
 </script>
-<script src="static/modern_main.js"></script>
+    <script src="static/site.js"></script>
 </body>
-<footer class="footer">
-  <div class="footer-content">
-    <div class="footer-section">
-      <h4>联系方式</h4>
-      <p>USF社区交流QQ群: 107403959</p>
-    </div>
-    <div class="footer-section">
-      <h4>友情链接</h4>
-      <div class="friend-links">
-        <a href="https://www.zuyst.top/" target="_blank" class="footer-link">ZUY Studio</a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>2023-2026 © USFrameTeam. 保留所有权利。</p>
-    </div>
-  </div>
-</footer>
 </html>

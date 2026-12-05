@@ -1,218 +1,127 @@
-/* About页面特定样式 */
-.content {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: var(--spacing-2xl) var(--spacing-lg);
-}
+/* 关于我们：团队成员 */
 
-/* 团队介绍区域样式 */
-.about-intro {
-    text-align: center;
-    margin-bottom: var(--spacing-3xl);
-    padding: var(--spacing-2xl);
-    background: var(--card-bg);
-    border-radius: var(--border-radius-lg);
-    border: 1px solid var(--border-color);
-    box-shadow: var(--shadow-md);
-}
-
-.about-title {
-    font-size: 2.5rem;
-    font-weight: 700;
-    color: var(--text-color);
-    margin-bottom: var(--spacing-lg);
-    position: relative;
-    display: inline-block;
-}
-
-.about-title::after {
-    content: '';
-    position: absolute;
-    bottom: -0.5rem;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 60px;
-    height: 3px;
-    background-color: var(--primary-color);
-}
-
-.about-description {
-    font-size: 1.25rem;
-    color: var(--text-secondary);
-    line-height: 1.8;
-    margin-bottom: var(--spacing-xl);
-}
-
-.about-small-title {
-    font-size: 1.75rem;
-    font-weight: 600;
-    color: var(--text-color);
-    margin: var(--spacing-2xl) 0 var(--spacing-xl);
-    text-align: center;
-}
-
-/* 团队成员列表样式 */
-.team-members {
+.members {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: var(--spacing-xl);
-    margin: var(--spacing-2xl) 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    list-style: none;
 }
 
-/* 单个成员样式 */
 .member {
     display: flex;
     flex-direction: column;
-    background: var(--card-bg);
-    border-radius: var(--border-radius-md);
-    border: 1px solid var(--border-color);
-    padding: var(--spacing-xl);
-    transition: var(--transition);
-    box-shadow: var(--shadow-sm);
-}
-
-.member:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-lg);
-    border-color: var(--primary-color);
-}
-
-/* 成员头像样式 */
-.member-avatar {
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    margin: 0 auto var(--spacing-lg);
-    object-fit: cover;
-    border: 2px solid var(--border-color);
-    transition: var(--transition);
-}
-
-.member:hover .member-avatar {
-    border-color: var(--primary-color);
-    transform: scale(1.05);
-}
-
-/* 成员信息样式 */
-.member-info {
+    align-items: center;
+    padding: 36px 24px 28px;
     text-align: center;
 }
 
+.member-avatar {
+    width: 88px;
+    height: 88px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 4px var(--bg-elevated), 0 0 0 5px var(--line-strong), 0 12px 24px -12px rgba(3, 32, 48, 0.35);
+    transition: transform 0.4s var(--ease-out), box-shadow 0.4s ease;
+}
+
+.member:hover .member-avatar {
+    transform: scale(1.06);
+    box-shadow: 0 0 0 4px var(--bg-elevated), 0 0 0 5px var(--brand), 0 16px 28px -12px rgba(3, 32, 48, 0.4);
+}
+
+.member-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
 .member-name {
-    font-size: 1.5rem;
+    margin-top: 22px;
+    font-size: 19px;
     font-weight: 600;
-    color: var(--text-color);
-    margin-bottom: var(--spacing-xs);
+    color: var(--text-1);
 }
 
+/* 职责以胶囊标签展示 */
 .member-role {
-    font-size: 1rem;
-    color: var(--text-secondary);
-    margin-bottom: var(--spacing-md);
+    margin-top: 10px;
+    padding: 4px 12px;
+    border-radius: var(--r-pill);
+    background: var(--tint);
+    color: var(--tint-text);
+    font-size: 13px;
+    font-weight: 500;
 }
 
-.member-decription {
-    font-size: 0.95rem;
-    color: var(--text-tertiary);
-    line-height: 1.6;
-    margin-bottom: var(--spacing-lg);
-}
-
-/* 成员链接样式 */
 .member-links {
     display: flex;
-    justify-content: center;
-    gap: var(--spacing-md);
-    margin-top: var(--spacing-lg);
+    gap: 8px;
+    margin-top: 20px;
 }
 
-.member-link-icon {
-    color: var(--text-secondary);
-    text-decoration: none;
-    display: flex;
+.member-links a {
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
-    border-radius: var(--border-radius-sm);
-    background: var(--bg-tertiary);
-    border: 1px solid var(--border-color);
-    transition: var(--transition);
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--bg-elevated);
+    color: var(--text-2);
+    transition: color 0.2s ease, border-color 0.2s ease, transform 0.25s var(--ease-out);
 }
 
-.member-link-icon:hover {
-    background: var(--primary-color);
-    color: white;
-    border-color: var(--primary-color);
+.member-links a:hover {
+    color: var(--brand);
+    border-color: var(--brand);
     transform: translateY(-2px);
 }
 
+.member-links svg,
+.member-links img {
+    width: 18px;
+    height: 18px;
+}
 
-/* 响应式设计 */
-@media (max-width: 768px) {
-    .content {
-        padding: var(--spacing-xl) var(--spacing-md);
-    }
-    
-    .about-intro {
-        padding: var(--spacing-xl);
-    }
-    
-    .about-title {
-        font-size: 2rem;
-    }
-    
-    .about-description {
-        font-size: 1.1rem;
-    }
-    
-    .team-members {
-        grid-template-columns: 1fr;
-        gap: var(--spacing-lg);
-    }
-    
-    .member {
-        padding: var(--spacing-lg);
-    }
-    
-    .links-section {
-        padding: var(--spacing-xl);
-    }
-    
-    .button-group {
-        flex-direction: column;
-        gap: var(--spacing-md);
-    }
-    
-    .btn {
-        width: 100%;
-        justify-content: center;
+@media (max-width: 1024px) {
+    .members {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
-@media (max-width: 480px) {
-    .about-title {
-        font-size: 1.75rem;
+/* 窄屏改为头像在左的横向卡片 */
+@media (max-width: 600px) {
+    .members {
+        grid-template-columns: 1fr;
+        gap: 16px;
     }
-    
-    .about-description {
-        font-size: 1rem;
-    }
-    
-    .about-small-title {
-        font-size: 1.5rem;
-    }
-    
-    .member-name {
-        font-size: 1.25rem;
-    }
-    
-    .links-section h3 {
-        font-size: 1.5rem;
+
+    .member {
+        flex-direction: row;
+        align-items: center;
+        gap: 18px;
+        padding: 24px 20px;
+        text-align: left;
     }
 
     .member-avatar {
-        width: 70px;
-        height: 70px;
+        flex-shrink: 0;
+        width: 68px;
+        height: 68px;
+    }
+
+    .member-name {
+        margin-top: 0;
+    }
+
+    .member-info {
+        align-items: flex-start;
+        min-width: 0;
+    }
+
+    .member-links {
+        margin-top: 14px;
     }
 }

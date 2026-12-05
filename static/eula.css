@@ -1,239 +1,122 @@
-/* EULA页面特定样式 */
+/* ============================================================================
+   用户协议（EULA）页面样式
+   注意：eula.html 会被下载站以 iframe 形式嵌用（?from=usfdown），页内脚本通过
+   .eula-* 类名重新排版。这里的类名必须保留，且不要给 .eula-section 添加
+   背景色、阴影、最大宽度等属性，以免带进嵌入模式。
+   ============================================================================ */
+
+/* 阅读版心：顶部留出悬浮顶栏的高度 */
 .eula-content {
-    max-width: 1000px;
+    max-width: 860px;
     margin: 0 auto;
-    padding: var(--spacing-2xl) var(--spacing-lg);
+    padding: calc(var(--header-h) + 64px) 24px 96px;
 }
 
-/* 协议标题样式 */
 .eula-main-title {
-    font-size: 2.25rem;
-    font-weight: 700;
-    color: var(--text-color);
-    margin-bottom: var(--spacing-2xl);
-    padding-bottom: var(--spacing-lg);
-    border-bottom: 2px solid var(--border-color);
+    margin-bottom: 56px;
+    /* 标题较长：桌面端收在阅读栏内排成一行，窄屏再折行 */
+    font-size: clamp(21px, 2.4vw, 25px);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
     text-align: center;
+    color: var(--text-1);
+    text-wrap: balance;
 }
 
-/* 协议章节样式 */
+/* 各章之间用细分隔线，不做卡片 */
 .eula-section {
-    background: var(--card-bg);
-    border-radius: var(--border-radius-lg);
-    border: 1px solid var(--border-color);
-    padding: var(--spacing-2xl);
-    margin-bottom: var(--spacing-xl);
-    box-shadow: var(--shadow-sm);
-    transition: var(--transition);
+    padding: 32px 0;
+    border-top: 1px solid var(--line);
 }
 
-.eula-section:hover {
-    box-shadow: var(--shadow-md);
+.eula-section:last-child {
+    padding-bottom: 0;
 }
 
-/* 主章节标题样式 */
 .eula-section-title {
-    font-size: 1.75rem;
+    margin-bottom: 20px;
+    font-size: 22px;
     font-weight: 600;
-    color: var(--text-color);
-    margin-bottom: var(--spacing-xl);
-    padding-bottom: var(--spacing-md);
-    border-bottom: 1px solid var(--border-color);
-    position: relative;
+    line-height: 1.4;
+    color: var(--text-1);
 }
 
-.eula-section-title::after {
-    content: '';
-    position: absolute;
-    bottom: -1px;
-    left: 0;
-    width: 60px;
-    height: 2px;
-    background-color: var(--primary-color);
-}
-
-/* 子章节标题样式 */
 .eula-subsection-title {
-    font-size: 1.35rem;
+    margin: 28px 0 12px;
+    font-size: 17px;
     font-weight: 600;
-    color: var(--text-color);
-    margin: var(--spacing-xl) 0 var(--spacing-lg);
+    line-height: 1.5;
+    color: var(--text-1);
 }
 
-/* 三级子章节标题样式 */
-.eula-subsection-title.level-3 {
-    font-size: 1.2rem;
-    margin-top: var(--spacing-lg);
-    color: var(--text-secondary);
-}
-
-/* 协议段落样式 */
 .eula-paragraph {
-    color: var(--text-secondary);
-    line-height: 1.8;
-    margin-bottom: var(--spacing-lg);
-    font-size: 1rem;
-    text-align: justify;
+    margin-bottom: 16px;
+    color: var(--text-2);
+    font-size: 16px;
+    line-height: 1.9;
 }
 
-/* 引用文本样式 */
+.eula-paragraph:last-child {
+    margin-bottom: 0;
+}
+
+/* 说明性引用：品牌色浅底 */
 .eula-note {
-    background-color: var(--bg-tertiary);
-    border-left: 4px solid var(--primary-color);
-    padding: var(--spacing-md) var(--spacing-lg);
-    margin: var(--spacing-lg) 0;
-    border-radius: var(--border-radius-sm);
-    color: var(--text-secondary);
+    margin: 20px 0;
+    padding: 14px 18px;
+    border-left: 3px solid var(--brand);
+    border-radius: 0 var(--r-media) var(--r-media) 0;
+    background: var(--tint);
+    color: var(--text-2);
+    font-size: 15px;
     font-style: italic;
+    line-height: 1.8;
 }
 
-/* 列表样式 */
 .eula-list {
-    margin: var(--spacing-lg) 0;
-    padding-left: var(--spacing-2xl);
+    margin: 0 0 16px;
+    padding-left: 1.5em;
+    color: var(--text-2);
+    font-size: 16px;
+    line-height: 1.9;
 }
 
 .eula-list li {
-    color: var(--text-secondary);
-    line-height: 1.8;
-    margin-bottom: var(--spacing-md);
-    position: relative;
+    margin-bottom: 6px;
 }
 
-.eula-list li::before {
-    content: '•';
-    position: absolute;
-    left: -1.2rem;
-    color: var(--primary-color);
-    font-weight: bold;
-    font-size: 1.2rem;
+.eula-list li::marker {
+    color: var(--brand);
 }
 
-/* 分隔线样式 */
-.eula-divider {
-    border: none;
-    height: 1px;
-    background-color: var(--border-color);
-    margin: var(--spacing-2xl) 0;
-}
-
-/* 强调文本样式 */
-.eula-emphasis {
-    font-weight: 600;
-    color: var(--text-color);
-}
-
-/* 链接样式 */
 .eula-link {
-    color: var(--primary-color);
+    color: var(--brand);
     text-decoration: none;
-    transition: var(--transition);
     border-bottom: 1px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
 }
 
 .eula-link:hover {
-    color: var(--primary-dark);
-    border-bottom-color: var(--primary-color);
+    color: var(--brand-deep);
+    border-bottom-color: currentColor;
 }
 
-/* 响应式设计 */
-@media (max-width: 768px) {
+@media (max-width: 640px) {
     .eula-content {
-        padding: var(--spacing-xl) var(--spacing-md);
+        padding: calc(var(--header-h) + 40px) 20px 64px;
     }
-    
+
+    .eula-main-title {
+        margin-bottom: 40px;
+    }
+
     .eula-section {
-        padding: var(--spacing-xl);
+        padding: 28px 0;
     }
-    
-    .eula-main-title {
-        font-size: 1.75rem;
-    }
-    
-    .eula-section-title {
-        font-size: 1.5rem;
-    }
-    
-    .eula-subsection-title {
-        font-size: 1.25rem;
-    }
-    
-    .eula-subsection-title.level-3 {
-        font-size: 1.1rem;
-    }
-}
 
-@media (max-width: 480px) {
-    .eula-main-title {
-        font-size: 1.5rem;
+    .eula-paragraph,
+    .eula-list {
+        font-size: 15px;
     }
-    
-    .eula-section-title {
-        font-size: 1.35rem;
-    }
-    
-    .eula-subsection-title {
-        font-size: 1.15rem;
-    }
-    
-    .eula-paragraph {
-        font-size: 0.95rem;
-    }
-}
-
-/* 为当前eula.html结构适配的样式 */
-.plugin-intro {
-    background: var(--card-bg);
-    padding: var(--spacing-2xl);
-    border-radius: var(--border-radius-lg);
-    border: 1px solid var(--border-color);
-    box-shadow: var(--shadow-md);
-    max-width: 1000px;
-    margin: var(--spacing-2xl) auto;
-}
-
-.products-title {
-    font-size: 1.75rem;
-    font-weight: 600;
-    color: var(--text-color);
-    margin: var(--spacing-xl) 0;
-    padding-bottom: var(--spacing-md);
-    border-bottom: 1px solid var(--border-color);
-    position: relative;
-}
-
-.products-title::after {
-    content: '';
-    position: absolute;
-    bottom: -1px;
-    left: 0;
-    width: 60px;
-    height: 2px;
-    background-color: var(--primary-color);
-}
-
-.intro-text {
-    color: var(--text-secondary);
-    line-height: 1.8;
-    margin-bottom: var(--spacing-lg);
-    font-size: 1rem;
-    text-align: justify;
-}
-
-/* 特殊适配当前HTML结构中的空标题 */
-.products-title:empty {
-    display: none;
-}
-
-/* 为链接添加样式 */
-.intro-text a {
-    color: var(--primary-color);
-    text-decoration: none;
-    transition: var(--transition);
-    border-bottom: 1px solid transparent;
-}
-
-.intro-text a:hover {
-    color: var(--primary-dark);
-    border-bottom-color: var(--primary-color);
 }

@@ -1,80 +1,57 @@
 :root {
-    /* 亮色主题变量 */
-    --bg-color: #f5f5f5;
-    --card-bg: #ffffff;
-    --text-color: #333333;
-    --text-secondary: #666666;
-    --border-color: #eeeeee;
-    --shadow-color: rgba(0, 0, 0, 0.08);
-    --hover-bg: #f5f5f5;
-    --tag-bg: #f5f5f5;
-    --modal-overlay: rgba(0, 0, 0, 0.5);
-    /* 亮色主题变量补充 */
-    --link-color: #007BFF;
-    --header-bg: #f0f0f0;
-    --footer-bg-start: #ffffff;
-    --footer-bg-end: #f0f0f0;
-    --success-color: #4CAF50;
-    --gradient-1: #12c2e9;
-    --gradient-2: #c471ed;
-    --gradient-3: #f64f59;
-    /* 亮色主题补充变量 */
-    --focus-shadow: rgba(51, 51, 51, 0.1);
-    --modal-close-bg: #f5f5f5;
-    --modal-close-border: #ddd;
-    --copy-btn-bg: #333;
-    --copy-btn-hover: #444;
+    /* 颜色、圆角全部取自全站设计令牌（../static/chrome.css），随全站深浅色自动切换。
+       少数无法由令牌推导的值（阴影、遮罩、RGB 三元组等）在深色主题块里单独给出 */
+    --bg-color: var(--bg-page);
+    --card-bg: var(--card);
+    --text-color: var(--text-1);
+    --text-secondary: var(--text-2);
+    --border-color: var(--line);
+    --shadow-color: rgba(3, 32, 48, 0.12);
+    --hover-bg: var(--hover);
+    --tag-bg: var(--tint);
+    --modal-overlay: rgba(3, 32, 48, 0.45);
+
+    --link-color: var(--brand);
+    /* --link-color 的 RGB 三元组，供 rgba() 使用 */
+    --link-color-rgb: 10, 114, 192;
+    --success-color: var(--grass);
+
+    /* 渐变色：Logo 字样的青→蓝 */
+    --gradient-1: var(--brand-grad-top);
+    --gradient-2: var(--brand-grad-bottom);
+    --gradient-3: var(--brand-cyan);
+
+    --focus-shadow: rgba(10, 134, 220, 0.14);
+    --focus-outline: 2px solid var(--brand);
+    --focus-ring-color: var(--tint-border);
+    --skip-link-bg: var(--brand);
+    --modal-close-bg: var(--hover);
+    --modal-close-border: var(--line-strong);
+    --copy-btn-bg: var(--btn-primary-bg);
+    --copy-btn-hover: #0b3a50;
+    /* 品牌色底上的文字颜色 */
+    --on-brand: #ffffff;
+
+    /* 公告栏（页面当前未使用，保留原值） */
     --announcement-bg: rgba(244, 67, 54, 0.95);
     --announcement-text: #fff;
     --announcement-shadow: rgba(244, 67, 54, 0.2);
-    --link-color-rgb: 0, 123, 255;
-    /* 统一圆角样式变量 */
-    --border-radius-sm: 4px;    /* 小圆角 */
-    --border-radius-md: 6px;    /* 中圆角 */
-    --border-radius-lg: 8px;    /* 大圆角 */
-    /* 增加高对比度颜色变量 */
-    --focus-outline: 3px solid #2196F3;
-    --focus-ring-color: rgba(33, 150, 243, 0.4);
-    --skip-link-bg: #2196F3;
+
+    /* 圆角：与全站的 12 / 16 / 24 对齐 */
+    --border-radius-sm: 8px;    /* 小圆角 */
+    --border-radius-md: 12px;   /* 中圆角 */
+    --border-radius-lg: 16px;   /* 大圆角 */
 }
 
-@media (prefers-color-scheme: dark) {
-    :root {
-        /* 暗色主题变量 */
-        --bg-color: #1a1a1a;
-        --card-bg: #2d2d2d;
-        --text-color: #ffffff;
-        --text-secondary: #aaaaaa;
-        --border-color: #404040;
-        --shadow-color: rgba(0, 0, 0, 0.3);
-        --hover-bg: #363636;
-        --tag-bg: #363636;
-        --modal-overlay: rgba(0, 0, 0, 0.8);
-        /* 暗色主题变量补充 */
-        --link-color: #5b9eff;
-        --header-bg: #252525;
-        --footer-bg-start: #252525;
-        --footer-bg-end: #1a1a1a;
-        --success-color: #45a049;
-        --gradient-1: #000428;
-        --gradient-2: #004e92;
-        --gradient-3: #2c3e50;
-        /* 暗色主题补充变量 */
-        --focus-shadow: rgba(255, 255, 255, 0.1);
-        --modal-close-bg: #363636;
-        --modal-close-border: #404040;
-        --copy-btn-bg: #666;
-        --copy-btn-hover: #777;
-        --announcement-bg: rgba(244, 67, 54, 0.85);
-        --announcement-text: #fff;
-        --announcement-shadow: rgba(244, 67, 54, 0.3);
-        --link-color-rgb: 91, 158, 255;
-        --focus-outline: 3px solid #64B5F6;
-        --focus-ring-color: rgba(100, 181, 246, 0.4);
-    }
+/* 深色主题：跟随全站主题开关（<html data-theme="dark">）。绝大多数变量已随全站令牌切换，这里只补充少数派生值 */
+:root[data-theme="dark"] {
+    --shadow-color: rgba(0, 0, 0, 0.5);
+    --modal-overlay: rgba(0, 4, 8, 0.7);
+    --link-color-rgb: 60, 197, 246;
+    --focus-shadow: rgba(60, 197, 246, 0.16);
+    --copy-btn-hover: #ffffff;
+    --on-brand: #032030;
 }
-
-
 .announcement {
     display: flex;
     justify-content: space-between;
@@ -584,6 +561,16 @@
         justify-content: center;
         font-size: 0.8rem;
         padding: 8px 15px;
+    }
+
+    /* 文件卡片的按钮：.download-item .btn 优先级更高，会把上面的内边距和字号改回来，
+       等分宽度后放不下图标和两个字，文字会被挤成竖排。这里按移动端尺寸覆盖回来 */
+    .download-item:not(.ad-item) .btn {
+        flex: 1 1 0%;
+        gap: 6px;
+        padding: 8px 10px;
+        font-size: 0.8rem;
+        white-space: nowrap;
     }
 
     .footer-content {
@@ -1715,21 +1702,6 @@
     color: white;
 }
 
-/* 暗色模式下的按钮样式调整 */
-@media (prefers-color-scheme: dark) {
-    .download-item .btn {
-        background: var(--card-bg);
-        color: var (--text-color);
-        border-color: var(--border-color);
-    }
-
-    .download-item .btn:hover {
-        border-color: var(--link-color);
-        color: var(--link-color);
-        background: var(--card-bg);
-    }
-}
-
 /* 无障碍样式补充 */
 /* 焦点状态增强 */
 :focus {
@@ -1774,8 +1746,9 @@ input,
     line-height: 1.6;
 }
 
-/* 隐藏装饰性元素对屏幕阅读器 */
-[aria-hidden="true"] {
+/* 隐藏装饰性元素对屏幕阅读器
+   （全站页头、移动端菜单里的图标、内页页头的网格、"筛选选项"的箭头同样带 aria-hidden，但需要显示） */
+[aria-hidden="true"]:not(.header *):not(.mobile-menu *):not(.sky *):not(.toggle-filters-btn *) {
     display: none !important;
 }
 
@@ -2072,4 +2045,554 @@ button:focus-visible {
 .important-tip p {
     color: var(--text-color) !important;
     font-weight: 500;
+}
+
+/* ============================================================================
+   适配全站样式
+   颜色与圆角已在文件开头的变量里映射到全站设计令牌（../static/chrome.css），深浅色随之切换。
+   下面把各组件的形状、间距、按钮统一到全站的设计语言：
+   胶囊按钮与输入框、24px 圆角卡片、细边框 + 柔和阴影、与悬浮页头等宽的版心。
+   本段放在文件末尾，与上方规则冲突时以此处为准。
+   ============================================================================ */
+
+/* ----------
+   页面骨架
+   ---------- */
+.download-page {
+    padding: 0 0 72px;
+}
+
+/* 页头标题"USF官网下载站"比其它内页的标题长，窄屏上略微缩小，保证一行放得下 */
+.download-page .page-hero-title {
+    font-size: clamp(36px, 5.5vw + 18px, 60px);
+}
+
+/* 版心：与悬浮页头等宽对齐 */
+.container {
+    width: min(100% - 48px, var(--container));
+    max-width: none;
+    padding: 0;
+}
+
+/* "跳转到主要内容"：与全站一致的胶囊样式 */
+html .skip-link {
+    top: -100%;
+    left: 12px;
+    z-index: 200;
+    padding: 10px 18px;
+    border-radius: var(--r-pill);
+    background: var(--ink);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: top 0.2s ease;
+}
+
+html .skip-link:focus {
+    top: 12px;
+}
+
+/* ----------
+   筛选面板
+   ---------- */
+.filter-container {
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+    box-shadow: var(--shadow-card);
+}
+
+.search-area {
+    gap: 12px;
+    padding: 0;
+    border-bottom: 0;
+}
+
+.search-input {
+    height: 48px;
+    min-height: 48px;
+    padding: 0 20px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-pill);
+    background: var(--bg-page);
+    color: var(--text-1);
+    font-size: 15px;
+    line-height: 48px;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-input::placeholder {
+    color: var(--text-3);
+}
+
+.search-input:hover {
+    border-color: var(--text-3);
+}
+
+.search-input:focus {
+    border-color: var(--brand);
+    background: var(--card);
+    box-shadow: 0 0 0 3px var(--tint);
+}
+
+.toggle-filters-btn {
+    height: 48px;
+    min-height: 48px;
+    padding: 0 20px;
+    border: 1px solid var(--btn-secondary-border);
+    border-radius: var(--r-pill);
+    background: var(--btn-secondary-bg);
+    color: var(--text-1);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: normal;
+}
+
+.toggle-filters-btn:hover {
+    background: var(--hover);
+    border-color: var(--line-strong);
+    color: var(--text-1);
+}
+
+.toggle-filters-btn svg {
+    width: 14px;
+    height: 14px;
+    fill: currentColor;
+    opacity: 0.7;
+}
+
+.filter-groups.expanded {
+    margin-top: 20px;
+    padding-top: 20px;
+}
+
+.filter-group-title {
+    margin-bottom: 12px;
+    color: var(--text-1);
+    font-size: 15px;
+}
+
+/* 筛选项：与全站的分类标签（.chip）一致 */
+.filter-btn {
+    min-height: 34px;
+    margin: 0;
+    padding: 0 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-pill);
+    background: transparent;
+    color: var(--text-1);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: normal;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.filter-btn:hover {
+    background: var(--hover);
+    border-color: var(--line-strong);
+    color: var(--text-1);
+}
+
+.filter-btn.selected {
+    background: var(--tint);
+    border-color: var(--tint-border);
+    color: var(--tint-text);
+}
+
+/* ----------
+   文件卡片
+   ---------- */
+#download-list {
+    padding-top: 0;
+}
+
+.download-item {
+    padding: 28px 32px;
+    margin-bottom: 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+    box-shadow: var(--shadow-card);
+    transition: transform 0.3s var(--ease-out), box-shadow 0.3s ease, border-color 0.3s ease, opacity 0.3s ease;
+}
+
+.download-item:hover {
+    transform: translateY(-4px);
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow-float);
+}
+
+.download-content {
+    gap: 14px;
+}
+
+.download-header h3 {
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    color: var(--text-1);
+}
+
+/* 版本标签：与新闻页的分类标签一致 */
+.tag {
+    display: inline-flex;
+    align-items: center;
+    height: 24px;
+    padding: 0 10px;
+    border-radius: 8px;
+    background: var(--hover);
+    color: var(--text-2);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+}
+
+.download-description p {
+    color: var(--text-2);
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* ----------
+   按钮：弹窗、反馈等处的通用按钮为胶囊形
+   ---------- */
+.btn {
+    min-height: 44px;
+    padding: 0 20px;
+    border: 1px solid var(--btn-secondary-border);
+    border-radius: var(--r-pill);
+    background: var(--btn-secondary-bg);
+    color: var(--text-1);
+    font-size: 15px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+    background: var(--hover);
+    border-color: var(--line-strong);
+    color: var(--text-1);
+}
+
+/* 卡片内的"分享 / 详情 / 下载" */
+.button-container {
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.download-item .btn {
+    height: 40px;
+    min-height: 40px;
+    padding: 0 18px;
+    font-size: 14px;
+}
+
+.download-item .btn:hover {
+    background: var(--hover);
+    border-color: var(--line-strong);
+    color: var(--text-1);
+}
+
+/* "下载"是卡片的第三个按钮，用主按钮（Logo 描边墨色）强调 */
+.download-item:not(.ad-item) .button-container .btn:nth-child(3) {
+    background: var(--btn-primary-bg);
+    border-color: transparent;
+    color: var(--btn-primary-text);
+}
+
+.download-item:not(.ad-item) .button-container .btn:nth-child(3):hover {
+    background: var(--btn-primary-bg);
+    border-color: transparent;
+    color: var(--btn-primary-text);
+    box-shadow: 0 8px 20px -10px rgba(3, 32, 48, 0.7);
+    transform: translateY(-1px);
+}
+
+/* 上方把焦点框去掉了，键盘操作时补回来 */
+.filter-btn:focus-visible,
+.btn:focus-visible {
+    outline: var(--focus-outline);
+    outline-offset: 2px;
+}
+
+/* ----------
+   推荐 / 广告卡片
+   ---------- */
+.ad-item {
+    border: 1px solid var(--tint-border);
+    background: linear-gradient(135deg, var(--card) 0%, var(--tint) 100%);
+}
+
+.ad-item:hover {
+    border-color: var(--tint-border);
+    box-shadow: var(--shadow-float);
+}
+
+/* 去掉悬停时的彩色光晕和渐变字 */
+.ad-item::before {
+    background: none;
+}
+
+.ad-item .download-header h3 {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+}
+
+.ad-badge {
+    background: var(--brand);
+    color: var(--on-brand);
+    border-radius: var(--r-pill);
+    box-shadow: 0 4px 12px rgba(var(--link-color-rgb), 0.25);
+}
+
+/* 没有文字的标签（如"广告位招商"）不显示，否则是一个空的小色块 */
+.ad-badge:empty {
+    display: none;
+}
+
+.ad-item .btn {
+    background: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
+    border: 0;
+    letter-spacing: 0;
+}
+
+.ad-item .btn:hover {
+    background: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
+    opacity: 1;
+    box-shadow: 0 8px 20px -10px rgba(3, 32, 48, 0.7);
+}
+
+/* ----------
+   弹窗
+   ---------- */
+.modal-overlay {
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+.modal {
+    padding: 28px 32px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+    box-shadow: var(--shadow-float);
+    color: var(--text-1);
+}
+
+.modal-header {
+    font-size: 20px;
+}
+
+#download-url {
+    padding: 14px 18px;
+    border-radius: var(--r-media);
+    background: var(--bg-page);
+    color: var(--text-1);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.modal-footer .btn#copy-url {
+    color: var(--btn-primary-text);
+}
+
+/* 详情弹窗：分区是带边框的面板，标题下的分隔线通到面板边缘，文字不再双重缩进 */
+.details-modal .details-section {
+    padding: 0;
+}
+
+.details-meta,
+.details-section {
+    border-radius: var(--r-media);
+}
+
+.meta-item {
+    padding: 6px 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-pill);
+    background: var(--card);
+    box-shadow: none;
+    color: var(--text-2);
+}
+
+.details-section .version-tag {
+    padding: 4px 12px;
+    border-radius: var(--r-pill);
+    background: var(--tint);
+    color: var(--tint-text);
+    font-weight: 500;
+}
+
+.feedback-btn {
+    border-radius: var(--r-pill);
+}
+
+/* "重要提示"：全站的警示色 */
+.important-tip {
+    background: var(--danger-tint) !important;
+    border-color: var(--danger-border) !important;
+}
+
+.important-tip h4 {
+    color: var(--danger-text) !important;
+}
+
+.important-tip h4::before {
+    background: var(--danger-text) !important;
+}
+
+/* ----------
+   页脚
+   ---------- */
+.footer {
+    padding: 40px 0 32px;
+    background: transparent;
+    border-top: 1px solid var(--line);
+    animation: none;
+}
+
+/* 与版心同宽 */
+.footer-content {
+    width: min(100% - 48px, var(--container));
+    max-width: none;
+}
+
+.footer-logo img {
+    width: 96px;
+}
+
+.footer-rights {
+    color: var(--text-3);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.footer-links a {
+    margin: 0 6px;
+    color: var(--text-2);
+    transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: var(--brand);
+    text-decoration: none;
+}
+
+/* 页脚 Logo 是带深色字的透明图片，深色模式下垫一块浅底保证可读 */
+[data-theme="dark"] .footer-logo {
+    padding: 6px 12px;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+/* 桌面端弹窗自带内边距，详情弹窗的分区不再额外缩进
+   （手机端弹窗铺满全屏，见下方响应式，沿用分区自带的左右边距） */
+@media (min-width: 769px) {
+    .details-modal .details-meta,
+    .details-modal .details-section {
+        margin-right: 0;
+        margin-left: 0;
+    }
+}
+
+/* ----------
+   响应式
+   ---------- */
+@media (max-width: 860px) {
+    .container,
+    .footer-content {
+        width: calc(100% - 24px);
+    }
+}
+
+@media (max-width: 768px) {
+    .download-page {
+        padding-bottom: 48px;
+    }
+
+    .filter-container {
+        padding: 16px;
+        margin-bottom: 20px;
+    }
+
+    .search-input,
+    .toggle-filters-btn {
+        height: 46px;
+        min-height: 46px;
+        line-height: 46px;
+    }
+
+    .toggle-filters-btn {
+        line-height: normal;
+    }
+
+    /* 筛选项按内容宽度排，不再拉伸成等宽 */
+    .filter-btn {
+        flex: 0 0 auto;
+        max-width: none;
+        min-height: 36px;
+        margin: 0;
+        padding: 0 14px;
+        font-size: 13px;
+    }
+
+    /* 卡片与筛选面板左右对齐 */
+    .download-item {
+        padding: 20px 18px;
+        margin: 0 0 16px;
+        border-radius: 20px;
+    }
+
+    .download-item:not(.ad-item) .btn {
+        min-height: 40px;
+    }
+
+    .download-header h3 {
+        font-size: 20px;
+    }
+
+    .download-description p {
+        font-size: 15px;
+    }
+
+    /* 手机上详情弹窗铺满全屏：标题栏、可滚动的正文、底栏自上而下排满，底栏不再压住正文 */
+    .details-modal {
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+    }
+
+    .details-modal.show {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .details-modal .modal-header,
+    .details-modal .modal-footer {
+        flex: none;
+    }
+
+    .details-modal .details-content {
+        flex: 1 1 auto;
+        height: auto;
+        min-height: 0;
+    }
+
+    /* 反馈弹窗从底部弹出，不套用弹窗的圆角与内边距 */
+    .feedback-modal {
+        padding: 24px;
+        border-radius: var(--r-card) var(--r-card) 0 0;
+    }
+
+    #modal {
+        padding: 24px 20px;
+    }
+
+    .footer {
+        padding: 32px 0 24px;
+    }
 }

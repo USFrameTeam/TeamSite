@@ -2,268 +2,319 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="color-scheme" content="light dark">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>USFrameTeam 官方网站</title>
-    <link rel="stylesheet" href="static/modern_github_style.css">
-    <link rel="stylesheet" href="static/download-style.css">
+    <link rel="stylesheet" href="static/chrome.css">
+    <link rel="stylesheet" href="static/site.css">
+    <link rel="stylesheet" href="static/home.css">
+    <script>
+        // 在首屏渲染前确定主题，避免深色模式用户看到白屏闪烁
+        (function () {
+            var theme;
+            try {
+                theme = localStorage.getItem('theme');
+            } catch (e) {}
+            if (theme !== 'dark' && theme !== 'light') {
+                theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            document.documentElement.setAttribute('data-theme', theme);
+            document.documentElement.classList.add('js');
+        })();
+    </script>
 </head>
 <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
     <header class="header">
-        <div class="team-info">
-            <button class="mobile-menu-toggle" aria-label="打开菜单">☰</button>
-            
-            <div class="logo-and-name">
-                <img src="static/pictures/USFLogo.png" alt="USF Logo" class="team-logo" />
-                <a href="index.html" class="team-name">USFrameTeam</a>
-            </div>
-            
-            <div class="header-actions desktop-only">
-                <a href="https://github.com/USFrameTeam" class="github-link" target="_blank" aria-label="访问USFrameTeam的GitHub仓库">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-                    </svg>
+        <div class="header-bar">
+            <a href="index.html" class="brand" aria-label="USFrameTeam 首页">
+                <img src="static/pictures/USFLogo.png" alt="" class="brand-logo">
+                <span class="brand-name">USFrameTeam</span>
+            </a>
+
+            <nav class="top-nav" aria-label="主导航">
+                <a href="index.html" class="nav-link" aria-current="page">首页</a>
+                <div class="nav-dropdown">
+                    <button type="button" class="nav-link nav-dropdown-toggle" aria-expanded="false" aria-controls="nav-products">
+                        产品
+                        <svg class="nav-dropdown-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="nav-dropdown-menu" id="nav-products">
+                        <a href="usfv1.html" class="nav-dropdown-item">USFv1</a>
+                        <a href="usfv2.html" class="nav-dropdown-item">USFv2</a>
+                    </div>
+                </div>
+                <a href="https://usfdoc.pages.dev/" class="nav-link">文档</a>
+                <a href="https://d.usframeteam.top/" class="nav-link">下载</a>
+                <a href="news/index.html" class="nav-link">新闻</a>
+                <a href="about.html" class="nav-link">关于我们</a>
+                <a href="eula.html" class="nav-link">用户协议</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="https://github.com/USFrameTeam" class="icon-btn github-link" target="_blank" rel="noopener" aria-label="访问 USFrameTeam 的 GitHub">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
                 </a>
-                <button class="theme-toggle" aria-label="切换深色模式">🌓</button>
+                <button type="button" class="icon-btn theme-toggle" aria-label="切换深色模式">
+                    <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                    <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </button>
             </div>
+
+            <button type="button" class="icon-btn mobile-menu-toggle" aria-label="打开菜单" aria-expanded="false" aria-controls="mobile-menu">
+                <svg class="icon-menu" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                <svg class="icon-close" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
         </div>
     </header>
 
-    <nav class="top-nav">
-        <div class="nav-links">
-            <a href="index.html" class="nav-link active">首页</a>
-            <div class="products-dropdown">
-                <a class="products-link">产品</a>
-                <div class="dropdown-content">
-                    <a href="usfv1.html" class="dropdown-item">USFv1</a>
-                    <a href="usfv2.html" class="dropdown-item">USFv2</a>
-                </div>
-            </div>
-            <a href="https://usfdoc.pages.dev/" class="nav-link">文档</a>
-            <a href="https://d.usframeteam.top/" class="nav-link">下载</a>
-            <a href="news/index.html" class="nav-link">新闻</a>
-            <a href="about.html" class="nav-link">关于我们</a>
-            <a href="eula.html" class="nav-link">用户协议</a>
-        </div>
-    </nav>
-    
-    <!-- 移动版折叠菜单 -->
-    <div class="mobile-menu">
-        <button class="mobile-menu-close" aria-label="关闭菜单">&times;</button>
-        <nav class="mobile-top-nav">
-            <div class="mobile-nav-links">
-                <a href="index.html" class="mobile-nav-link">首页</a>
-                <a href="usfv1.html" class="mobile-nav-link">USFv1</a>
-                <a href="usfv2.html" class="mobile-nav-link">USFv2</a>
-                <a href="https://usfdoc.pages.dev/" class="mobile-nav-link">文档</a>
-                <a href="https://d.usframeteam.top/" class="mobile-nav-link">下载</a>
-                <a href="news/index.html" class="mobile-nav-link">新闻</a>
-                <a href="about.html" class="mobile-nav-link">关于我们</a>
-                <a href="eula.html" class="mobile-nav-link">用户协议</a>
-            </div>
+    <!-- 移动端全屏菜单 -->
+    <div class="mobile-menu" id="mobile-menu">
+        <nav class="mobile-nav" aria-label="移动端导航">
+            <a href="index.html" class="mobile-nav-link" aria-current="page">首页</a>
+            <a href="usfv1.html" class="mobile-nav-link">USFv1</a>
+            <a href="usfv2.html" class="mobile-nav-link">USFv2</a>
+            <a href="https://usfdoc.pages.dev/" class="mobile-nav-link">文档</a>
+            <a href="https://d.usframeteam.top/" class="mobile-nav-link">下载</a>
+            <a href="news/index.html" class="mobile-nav-link">新闻</a>
+            <a href="about.html" class="mobile-nav-link">关于我们</a>
+            <a href="eula.html" class="mobile-nav-link">用户协议</a>
         </nav>
-        <div class="mobile-actions">
-            <a href="https://github.com/USFrameTeam" class="mobile-action-link" target="_blank">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-                </svg>
+        <div class="mobile-menu-footer">
+            <a href="https://github.com/USFrameTeam" class="mobile-menu-action" target="_blank" rel="noopener">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
                 GitHub
             </a>
-            <button class="mobile-theme-toggle" aria-label="切换深色模式">
-                🌓 切换主题
+            <button type="button" class="mobile-menu-action theme-toggle mobile-theme-toggle" aria-label="切换深色模式">
+                <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <span data-theme-label>切换到深色模式</span>
             </button>
         </div>
     </div>
 
-    <main class="content">
-        <!-- 团队介绍部分 - 占一整页 -->
-        <section class="team-intro section-transition">
-            <!-- 移除团队介绍部分的USFAD.jpg图片 -->
-            <h2 class="team-title">USFrameTeam</h2>
-            <p class="team-description">我们是Minecraft Bedrock:Edtion插件 无名氏服务器管理框架(Unkonwn-Server-Framework)(以下简称USF)的开发团队</p>
-            <div class="team-buttons">
-                <a href="#products" class="btn">了解我们的产品</a>
-                <a href="about.html" class="btn btn-outline">关于我们</a>
-            </div>
-        </section>
-    
-        <!-- 产品介绍部分 - 占一整页 -->
-        <section id="products" class="products-intro section-transition">
-            <div class="products-container">
-                <!-- 在USF产品介绍部分插入products-usf.jpg图片 -->
-                <div class="products-image">
-                    <img src="static/pictures/products-usf.jpg" alt="USF产品" class="actual-product-image" />
-                </div>
-                <div class="products-content">
-                    <h2 class="products-title">USF系列产品</h2>
-                    <p class="products-description">USF提供两个主要版本，满足不同服务器管理需求。USFv1支持1.20.5x及以前版本，轻量级的原版服务器插件。USFv2功能更全面，支持1.20.5x及以后版本。</p>
-                    <div class="products-buttons">
-                        <a href="usfv1.html" class="btn">了解USFv1</a>
-                        <a href="usfv2.html" class="btn">了解USFv2</a>
-                    </div>
-                </div>
+    <main id="main" tabindex="-1">
+        <!-- 首屏 -->
+        <section class="hero sky">
+            <div class="sky-grid" aria-hidden="true"></div>
+
+            <h1 class="hero-title">为Minecraft 基岩版<br>构建基础设施</h1>
+            <p class="hero-sub">USFrameTeam 是 Minecraft 基岩版插件「无名氏服务器管理框架」（Unknown-Server-Framework，简称 USF）的开发团队</p>
+
+            <div class="hero-actions">
+                <a href="https://d.usframeteam.top/download.php?id=usf0-8-3f-d2ba" class="btn btn-primary"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> 下载最新版本</a>
+                <a href="#products" class="btn btn-secondary">了解我们的产品</a>
+                <a href="about.html" class="btn btn-secondary">关于我们</a>
             </div>
         </section>
 
-        <section class="latest-usfver-intro section-transition">
-            <h2 class="section-title">最新版本</h2>
-            <div class="latest-usfver-content">
-                <div class="latest-usfver-container">
-                    <h3 class="usfver-title">最新USF版本</h3>
-                    <h2 class="usfver-version">USF 0.7.21F</h2>
-                    <div class="latest-download">
-                        <a href="https://d.usframeteam.top/files/main/USF0.7.21F.zip" class="download-btn">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                                <polyline points="7 10 12 15 17 10"></polyline>
-                                <line x1="12" y1="15" x2="12" y2="3"></line>
-                            </svg>
-                            <span class="download-text">下载最新版本</span>
-                            <span class="version-text">USF 0.7.21F</span>
-                        </a>
-                        <div class="download-meta">
-                            <p>发布日期: 2026-5-16</p>
-                            <p>文件大小: 213.2 KB</p>
-                            <p>支持版本: Minecraft 1.21.12x及以上全部版本</p>
+        <!-- 产品 -->
+        <section id="products" class="section">
+            <div class="container">
+                <h2 class="section-title">产品</h2>
+
+                <div class="feature-row reveal">
+                    <div class="feature-media">
+                        <img src="static/pictures/products-usf.jpg" alt="USF 管理界面" class="feature-shot" width="1080" height="600">
+                    </div>
+                    <div class="feature-body">
+                        <h3>USF系列产品</h3>
+                        <p>USF提供两个主要版本，满足不同服务器管理需求。USFv1支持1.20.5x及以前版本，轻量级的原版服务器插件。USFv2功能更全面，支持1.20.5x及以后版本。</p>
+                        <div class="btn-row btn-row--center">
+                            <a href="usfv1.html" class="btn btn-secondary">了解USFv1</a>
+                            <a href="usfv2.html" class="btn btn-secondary">了解USFv2</a>
                         </div>
                     </div>
                 </div>
-                <div class="latest-usfver-updatelog">
-                    <h3 class="updatelog-title">更新日志</h3>
-                    <div class="updatelog-content">
-                        <h4>USF 0.7.21F 更新内容：</h4>
+
+                <div class="feature-solo reveal">
+                    <div class="feature-body">
+                        <h3>USF下载站</h3>
+                        <p>USF下载站基于静态网页，支持复杂的下载任务，满足开源软件的下载需求</p>
+                        <div class="btn-row btn-row--center">
+                            <a href="download/index.html" class="btn btn-secondary">USF官网测试下载站</a>
+                            <a href="https://d.usframeteam.top/" class="btn btn-secondary">USF下载站</a>
+                            <a href="https://github.com/YYTZ666/usfdown" class="btn btn-ghost">Github</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-2 reveal">
+                    <article class="card project-card">
+                        <span class="badge badge--brand"><i class="pulse-dot" aria-hidden="true"></i>正在开发</span>
+                        <h3>NeoUSF(USFV3)</h3>
+                        <p>由凋空凌主导开发的新一代USF，由Java编写的集日志、安装等功能为一体的服务端，支持自动安装和自动更新的MCBE原版插件</p>
+                        <div class="btn-row">
+                            <a href="https://github.com/USFrameTeam/Unknown-Server-Framework-V3-build" class="btn btn-secondary btn-sm">Github</a>
+                        </div>
+                    </article>
+                    <article class="card project-card">
+                        <span class="badge badge--brand"><i class="pulse-dot" aria-hidden="true"></i>正在开发</span>
+                        <h3>USFM—Minecraft服务器面版</h3>
+                        <p>与USF原生集成的Minecraft服务器面板项目</p>
+                        <div class="btn-row">
+                            <a href="https://github.com/USFrameTeam/USF-Manager" class="btn btn-secondary btn-sm">Github</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 最新版本：版本信息在上，更新日志在下（沿用原站的结构） -->
+        <section id="changelog" class="section section--tint">
+            <div class="container">
+                <header class="section-head reveal">
+                    <h2 class="section-title">最新版本</h2>
+                </header>
+
+                <article class="card release reveal" aria-label="最新USF版本">
+                    <div class="release-main">
+                        <h3 class="release-title">最新USF版本</h3>
+                        <p class="release-version">USF 0.8.3F</p>
+                        <a href="https://d.usframeteam.top/download.php?id=usf0-8-3f-d2ba" class="btn btn-primary release-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            <span>下载最新版本</span>
+                            <span class="release-btn-version">USF 0.8.3F</span>
+                        </a>
+                    </div>
+                    <dl class="release-meta">
+                        <div><dt>发布日期</dt><dd>2026-11-29</dd></div>
+                        <div><dt>文件大小</dt><dd>213.2 KB</dd></div>
+                        <div><dt>支持版本</dt><dd>Minecraft 1.21.12x 及以上全部版本</dd></div>
+                    </dl>
+                </article>
+
+                <article class="card changelog reveal">
+                    <h3 class="changelog-title">更新日志</h3>
+                    <p class="changelog-sub">USF 0.8.3F 更新内容：</p>
+
+                    <div class="changelog-cols">
+                        <section class="changelog-group">
+                            <ul>
+                                <li>修复了领地可能可以重叠创建的问题</li>
+                            </ul>
+                        </section>
+                    </div>
+                    <a href="https://usfdoc.pages.dev/change-log.html" class="text-link">查看完整更新日志 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+                </article>
+            </div>
+        </section>
+
+        <!-- 团队动态 & 新闻 -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">团队动态&amp;新闻</h2>
+
+                <div class="news-grid reveal">
+                    <article class="card card--hover news-card">
+                        <span class="badge badge--gold">置顶</span>
+                        <h3>USF社区贡献者招募计划</h3>
                         <ul>
-                            <li>USF0.7.20&21更新日志</li>
-<li>1.添加了收到转账时提示转账玩家 (GH#90)</li>
-<li>2.修复了管理员创建领地不扣费的问题(GH#89)</li>
-<li>3、删除记分板默认值按钮</li>
-<li>4、添加记分板管理功能（注：默认值得重新设置</li>
-<li>5、改了部分错字</li>
-<li>0.7.21F:</li>
-<li>1、紧急修复记分板默认值不生效的bug</li>
-<li>2、移除了him</li>
-<li>注意：由于多行签到命令推给ED处理了，所以此版本没有多行签到命令</li>
+                            <li>具体情况请点击了解更多</li>
                         </ul>
-                        <a href="https://usfdoc.pages.dev/change-log.html" class="view-more-link">查看完整更新日志 →</a>
+                        <div class="btn-row">
+                            <a href="https://github.com/USFrameTeam/.github/discussions/1" class="btn btn-secondary btn-sm">了解更多</a>
+                        </div>
+                    </article>
+                    <article class="card card--hover news-card">
+                        <h3>USFrameTeam官网上线</h3>
+                        <ul>
+                            <li>一站式导航</li>
+                            <li>USF动态快速浏览</li>
+                            <li>快速了解USF</li>
+                        </ul>
+                    </article>
+                    <article class="card card--hover news-card">
+                        <h3>了解更多？</h3>
+                        <ul>
+                            <li>前往USFrameTeam新闻动态页面</li>
+                        </ul>
+                        <div class="btn-row">
+                            <a href="news/index.html" class="btn btn-secondary btn-sm">带我去新闻动态主页</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 相关链接 -->
+        <section class="section section--tight">
+            <div class="container">
+                <h2 class="section-title">相关链接</h2>
+
+                <div class="link-groups reveal">
+                    <div class="card link-group">
+                        <h3>USF相关链接</h3>
+                        <div class="btn-row">
+                            <a href="https://d.usframeteam.top/" class="btn btn-secondary btn-sm">下载站</a>
+                            <a href="https://usftest.usframeteam.top/" class="btn btn-secondary btn-sm">测试版本下载站</a>
+                            <a href="https://github.com/USFrameTeam/Unknown-Server-Framework" class="btn btn-secondary btn-sm">Github</a>
+                        </div>
+                    </div>
+                    <div class="card link-group">
+                        <h3>USF授权帖子</h3>
+                        <div class="btn-row">
+                            <a href="https://www.minebbs.com/resources/usf-v.5475/" class="btn btn-secondary btn-sm">MineBBS</a>
+                            <a href="https://klpbbs.com/thread-131213-1-1.html" class="btn btn-secondary btn-sm">苦力怕论坛</a>
+                        </div>
                     </div>
                 </div>
             </div>
-        </section>
-
-        <!-- 下载站介绍部分 - 占一整页 -->
-        <section class="products-intro section-transition">
-            <div class="products-container">
-                <div class="products-content">
-                    <h2 class="products-title">USF下载站</h2>
-                    <p class="products-description">USF下载站基于静态网页，支持复杂的下载任务，满足开源软件的下载需求</p>
-                    <div class="products-buttons">
-                        <a href="download/index.html" class="btn">USF官网测试下载站</a>
-                        <a href="https://d.usframeteam.top/" class="btn">USF下载站</a>
-                        <a href="https://github.com/YYTZ666/usfdown" class="btn btn-outline">Github</a>
-                    </div>
-                </div>
-                <div class="products-image" data-product-name="Download"></div>
-            </div>
-        </section>
-
-        <section id="products" class="products-intro section-transition">
-            <div class="products-container">
- <!--               <div class="products-image" data-product-name="NeoUSF"></div> -->
-                <div class="products-content">
-                    <span class="products-label">正在开发</span>
-                    <h2 class="products-title">NeoUSF(USFV3)</h2>
-                    <p class="products-description">由凋空凌主导开发的新一代USF，由Java编写的集日志、安装等功能为一体的服务端，支持自动安装和自动更新的MCBE原版插件</p>
-                    <div class="products-buttons">
-                        <a href="https://github.com/USFrameTeam/Unknown-Server-Framework-V3-build" class="btn btn-outline">Github</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="products" class="products-intro section-transition">
-            <div class="products-container">
-                <div class="products-content">
-                    <span class="products-label">正在开发</span>
-                    <h2 class="products-title">USFM—Minecraft服务器面版</h2>
-                    <p class="products-description">与USF原生集成的Minecraft服务器面板项目</p>
-                    <div class="products-buttons">
-                        <a href="https://github.com/USFrameTeam/USF-Manager" class="btn btn-outline">Github</a>
-                </div>
-            </div>
-        </section>
-
-        <!-- 团队动态部分 - 占一整页 -->
-        <section class="news-intro section-transition">
-            <h2 class="news-title">团队动态&新闻</h2>
-            <div class="news-grid">
-                <div class="news-content pinned">
-                    <span class="news-pinned-label">置顶</span>
-                    <h3>USF社区贡献者招募计划</h3>
-                    <ul>
-                        <li>具体情况请点击了解更多</li>
-                    </ul>
-                    <div class="news-buttons">
-                        <a href="https://github.com/USFrameTeam/.github/discussions/1" class="btn">了解更多</a>
-                    </div>
-                </div>
-                <div class="news-content">
-                    <h3>USFrameTeam官网上线</h3>
-                    <ul>
-                        <li>一站式导航</li>
-                        <li>USF动态快速浏览</li>
-                        <li>快速了解USF</li>
-                    </ul>
-                </div>
-                <div class="news-content">
-                    <h3>了解更多？</h3>
-                    <ul>
-                        <li>前往USFrameTeam新闻动态页面</li>
-                    </ul>
-                    <div class="news-buttons">
-                        <a href="news/index.html" class="btn">带我去新闻动态主页</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 链接部分 - 占一整页 -->
-        <section class="links-section section-transition">
-            <h3>USF相关链接</h3>
-            <div class="button-grid">
-                <a href="https://d.usframeteam.top/" class="btn">下载站</a>
-                <a href="https://usftest.usframeteam.top/" class="btn">测试版本下载站</a>
-                <a href="https://github.com/USFrameTeam/Unknown-Server-Framework" class="btn">Github</a>
-            </div>
-        </section>
-
-        <!-- 授权帖子部分 - 占一整页 -->
-        <section class="links-section section-transition">
-           <h3>USF授权帖子</h3>
-           <div class="button-grid">
-                <a href="https://www.minebbs.com/resources/usf-v.5475/" class="btn">MineBBS</a>
-                <a href="https://klpbbs.com/thread-131213-1-1.html" class="btn">苦力怕论坛</a>
-           </div>
         </section>
     </main>
 
     <footer class="footer">
-        <div class="footer-content">
-            <div class="footer-section">
-                <h4>联系方式</h4>
-                <p>USF社区交流QQ群: 107403959</p>
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <a href="index.html" class="brand" aria-label="USFrameTeam 首页">
+                    <img src="static/pictures/USFLogo.png" alt="" class="brand-logo">
+                    <span class="brand-name">USFrameTeam</span>
+                </a>
+                <p class="footer-contact">USF社区交流QQ群: 107403959</p>
+                <a href="https://github.com/USFrameTeam" class="icon-btn" target="_blank" rel="noopener" aria-label="访问 USFrameTeam 的 GitHub">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                </a>
             </div>
-            <div class="footer-section">
-                <h4>友情链接</h4>
-                <div class="friend-links">
-                    <a href="https://www.zuyst.top/" target="_blank" class="footer-link">ZUY Studio</a>
+
+            <nav class="footer-cols" aria-label="页脚导航">
+                <div class="footer-col">
+                    <h4>产品</h4>
+                    <a href="usfv1.html">USFv1</a>
+                    <a href="usfv2.html">USFv2</a>
+                    <a href="https://github.com/USFrameTeam/Unknown-Server-Framework-V3-build">NeoUSF (USFV3)</a>
+                    <a href="https://github.com/USFrameTeam/USF-Manager">USFM</a>
                 </div>
-            </div>
-            <div class="footer-bottom">
-                <p> 2023-2026 © USFrameTeam. 保留所有权利。</p>
-            </div>
+                <div class="footer-col">
+                    <h4>资源</h4>
+                    <a href="https://usfdoc.pages.dev/">文档</a>
+                    <a href="https://d.usframeteam.top/">下载站</a>
+                    <a href="https://usftest.usframeteam.top/">测试版本下载站</a>
+                    <a href="https://usfdoc.pages.dev/change-log.html">更新日志</a>
+                </div>
+                <div class="footer-col">
+                    <h4>社区</h4>
+                    <a href="news/index.html">新闻动态</a>
+                    <a href="https://github.com/USFrameTeam">GitHub</a>
+                    <a href="https://www.minebbs.com/resources/usf-v.5475/">MineBBS</a>
+                    <a href="https://klpbbs.com/thread-131213-1-1.html">苦力怕论坛</a>
+                </div>
+                <div class="footer-col">
+                    <h4>关于</h4>
+                    <a href="about.html">关于我们</a>
+                    <a href="eula.html">用户协议</a>
+                </div>
+                <div class="footer-col">
+                    <h4>友情链接</h4>
+                    <a href="https://www.zuyst.top/" target="_blank" rel="noopener">ZUY Studio</a>
+                </div>
+            </nav>
+        </div>
+
+        <div class="container footer-bottom">
+            <p>2023-2026 © USFrameTeam. 保留所有权利。</p>
         </div>
     </footer>
 
-    <script src="static/modern_main.js"></script>
+    <script src="static/site.js"></script>
 </body>
 </html>
